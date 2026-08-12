@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的 Obsidian 外掛清單</title>
+<style>
+  :root{
+    --bg:#0f1115; --card:#181b22; --card2:#1f232c; --line:#2a2f3a;
+    --txt:#e6e8ec; --dim:#9aa3b2; --accent:#7c5cff; --accent2:#28c2a0;
+    --gold:#e0a44a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);
+    font-family:-apple-system,"Segoe UI","Noto Sans TC",system-ui,sans-serif;
+    line-height:1.6;padding:0 0 80px}
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{padding:64px 0 40px;text-align:center;
+    background:radial-gradient(1200px 400px at 50% -100px,rgba(124,92,255,.22),transparent)}
+  header h1{font-size:2.4rem;letter-spacing:.5px;margin-bottom:12px}
+  header p{color:var(--dim);font-size:1.05rem}
+  .stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:16px 22px;min-width:110px}
+  .stat b{display:block;font-size:1.8rem;color:var(--accent)}
+  .stat span{color:var(--dim);font-size:.85rem}
+  section{margin-top:52px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:22px;
+    border-left:4px solid var(--accent);padding-left:14px}
+  .sec-head h2{font-size:1.5rem}
+  .sec-head small{color:var(--dim)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:20px;transition:.18s;position:relative;overflow:hidden}
+  .card:hover{transform:translateY(-3px);border-color:var(--accent);
+    box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  .card.mine{background:linear-gradient(160deg,var(--card2),var(--card));
+    border-color:rgba(124,92,255,.4)}
+  .card h3{font-size:1.15rem;margin-bottom:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .ver{color:var(--dim);font-size:.8rem;font-weight:400}
+  .desc{color:var(--dim);font-size:.92rem;margin:10px 0 14px;min-height:44px}
+  .thumb{width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;
+    border:1px solid var(--line);margin-bottom:14px;background:var(--card2);
+    cursor:zoom-in;position:relative;display:flex;align-items:center;justify-content:center}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:.25s}
+  .thumb:hover img{transform:scale(1.05)}
+  .thumb .noimg{color:var(--dim);font-size:.85rem;text-align:center;padding:10px}
+  .thumb .zoom{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.6);
+    color:#fff;font-size:.7rem;padding:2px 8px;border-radius:999px;pointer-events:none}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;font-size:.75rem}
+  .tag{background:var(--card2);border:1px solid var(--line);border-radius:999px;
+    padding:3px 10px;color:var(--dim)}
+  .tag.mine{color:var(--accent);border-color:rgba(124,92,255,.5)}
+  .tag.off{color:var(--gold);border-color:rgba(224,164,74,.4)}
+  .tag.canvas{color:var(--accent2);border-color:rgba(40,194,160,.4)}
+  .author{color:var(--dim);font-size:.8rem;margin-top:12px}
+  footer{margin-top:60px;text-align:center;color:var(--dim);font-size:.85rem}
+  /* lightbox */
+  .lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;
+    align-items:center;justify-content:center;z-index:100;cursor:zoom-out;padding:30px}
+  .lb.open{display:flex}
+  .lb figure{max-width:92vw;max-height:92vh;text-align:center}
+  .lb img{max-width:92vw;max-height:82vh;border-radius:12px;
+    box-shadow:0 20px 60px rgba(0,0,0,.6)}
+  .lb figcaption{color:#ddd;margin-top:14px;font-size:.95rem}
+  .lb .close{position:fixed;top:18px;right:26px;color:#fff;font-size:2rem;
+    cursor:pointer;line-height:1}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>🧩 我的 Obsidian 外掛清單</h1>
+    <p>spring vault 目前使用中的外掛 —— 含 6 個自製作品。點社群外掛圖片可放大看 demo。</p>
+    <div class="stats">
+      <div class="stat"><b>21</b><span>已安裝</span></div>
+      <div class="stat"><b>20</b><span>啟用中</span></div>
+      <div class="stat"><b>6</b><span>自製</span></div>
+      <div class="stat"><b>5</b><span>Canvas 生態</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section>
+    <div class="sec-head">
+      <h2>✨ 自製外掛</h2>
+      <small>springspring / Spring · 6 個</small>
+    </div>
+    <div class="grid" id="mine"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>🌐 社群外掛</h2>
+      <small>15 個 · 點圖看 demo</small>
+    </div>
+    <div class="grid" id="community"></div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    資料來源：<code>D:\Obsidian\spring\.obsidian\plugins</code> · demo 圖取自各外掛 GitHub README<br>
+    由米哥整理 · Obsidian 外掛介紹資料收集
+  </div>
+</footer>
+
+<div class="lb" id="lb">
+  <span class="close">&times;</span>
+  <figure>
+    <img id="lbImg" src="" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+</div>
+
+<script>
+const mine = [
+  {name:"Notion-like Editor",id:"notion-editor",ver:"0.1.0",off:false,desc:"Notion 風格編輯體驗：斜線指令、區塊拖拉把手、浮動選取工具列、區塊快捷選單。可與 Editing Toolbar 並存。"},
+  {name:"Spring Command Center",id:"spring-command-center",ver:"0.2.0",off:false,desc:"唯讀優先的儀表板，統整 Tasks、Notes、Projects、Areas、Resources。"},
+  {name:"Spring Canvas Plus",id:"spring-canvas-plus",ver:"0.1.0",off:false,canvas:true,desc:"Obsidian Canvas 的視覺主題預設與可調樣式控制。"},
+  {name:"HTML View",id:"html-view",ver:"1.3.1",off:false,desc:"直接在 Obsidian 中預覽與編輯 HTML 檔案（預設顯示模式，可切換原始碼編輯）。"},
+  {name:"JSON View",id:"json-view",ver:"1.0.0",off:false,desc:"檢視與編輯 JSON 檔案（預設樹狀檢視，可切原始碼，含語法檢查與格式化）。"},
+  {name:"Folder Full View",id:"folder-full-view",ver:"0.2.0",off:true,desc:"一鍵切換在檔案總管顯示所有檔案類型，並在含隱藏（dot）檔的資料夾標小徽章。"},
+];
+const community = [
+  {name:"Advanced Canvas",id:"advanced-canvas",ver:"6.5.0",author:"Developer-Mike",repo:"developer-mike/obsidian-advanced-canvas",canvas:true,desc:"強化 Canvas 體驗：簡報、流程圖等。",img:"https://raw.githubusercontent.com/Developer-Mike/obsidian-advanced-canvas/main/assets/docs/metadata-cache-support.png"},
+  {name:"Canvas Mindmap",id:"canvas-mindmap",ver:"1.0.2",author:"Boninall",repo:"quorafind/Obsidian-Canvas-MindMap",canvas:true,desc:"讓 Canvas 像心智圖一樣運作。",img:"https://raw.githubusercontent.com/Quorafind/obsidian-canvas-mindmap/master/showcase.gif"},
+  {name:"Canvas minimap",id:"canvas-minimap",ver:"1.0.15",author:"ifree",repo:"ifree/Obsidian-canvas-minimap",canvas:true,desc:"大型 Canvas 的縮圖導覽。",img:"https://raw.githubusercontent.com/ifree/Obsidian-canvas-minimap/HEAD/assets/obsidian_minimap.gif"},
+  {name:"Canvas2Document",id:"canvas2document",ver:"1.3.2",author:"slnsys",repo:"slnsys/obsidian-canvas2document",canvas:true,desc:"把整份 Canvas 轉成長文件 Markdown（含卡片、圖片、媒體）。",img:"https://raw.githubusercontent.com/slnsys/obsidian-canvas2document/HEAD/images/canvas2document.gif"},
+  {name:"Excalidraw",id:"obsidian-excalidraw-plugin",ver:"2.25.3",author:"Zsolt Viczian",repo:"zsviczian/obsidian-excalidraw-plugin",desc:"手繪風繪圖，編輯與檢視 Excalidraw，4D 視覺化 PKM。",img:"https://raw.githubusercontent.com/zsviczian/obsidian-excalidraw-plugin/master/images/excalidraw-modifiers.png"},
+  {name:"Templater",id:"templater-obsidian",ver:"2.20.6",author:"SilentVoid",repo:"silentvoid13/Templater",desc:"進階範本與自動化（handlebars 語法）。",img:null},
+  {name:"Editing Toolbar",id:"editing-toolbar",ver:"4.0.11",author:"Cuman",repo:"pkm-er/obsidian-editing-toolbar",desc:"類 MS Word 的編輯工具列（改自 cmenu）。",img:"https://raw.githubusercontent.com/pkm-er/obsidian-editing-toolbar/HEAD/editing-toolbar-demo.gif"},
+  {name:"Calendar",id:"calendar",ver:"1.5.10",author:"Liam Cain",repo:"liamcain/obsidian-calendar-plugin",desc:"日記的行事曆檢視。",img:"https://raw.githubusercontent.com/liamcain/obsidian-calendar-plugin/master/images/screenshot-full.png"},
+  {name:"Better Export PDF",id:"better-export-pdf",ver:"2.0.3",author:"l1xnan",repo:"l1xnan/obsidian-better-export-pdf",desc:"匯出 PDF，支援預覽、書籤大綱、頁首頁尾。",img:"https://raw.githubusercontent.com/l1xnan/obsidian-better-export-pdf/HEAD/assets/preview0.png"},
+  {name:"Color Folders and Files",id:"color-folders-files",ver:"1.4.1",author:"Mithadon",repo:"mithadon/obsidian-color-folders-files",desc:"自訂檔案總管中資料夾與檔案的外觀。",img:"https://raw.githubusercontent.com/mithadon/obsidian-color-folders-files/HEAD/res/contextual.png"},
+  {name:"Hover Editor",id:"obsidian-hover-editor",ver:"0.11.29",author:"NothingIsLost",repo:"nothingislost/obsidian-hover-editor",desc:"把 hover 預覽視窗變成可浮動的分頁。",img:null},
+  {name:"Update modified date",id:"frontmatter-modified-date",ver:"1.5.4",author:"Alan Grainger",repo:"alangrainger/obsidian-frontmatter-modified-date",desc:"修改筆記時自動更新 frontmatter 的修改日期。",img:null},
+  {name:"Mousewheel Image zoom",id:"mousewheel-image-zoom",ver:"1.0.24",author:"Nico Jeske",repo:"nicojeske/mousewheel-image-zoom",desc:"用滾輪縮放圖片。",img:"https://raw.githubusercontent.com/nicojeske/mousewheel-image-zoom/master/Animation.gif"},
+  {name:"Thumbnails",id:"obsidian-thumbnails",ver:"1.3.1",author:"Michael Harris",repo:"meikul/obsidian-thumbnails",desc:"在筆記插入影片縮圖。",img:"https://raw.githubusercontent.com/Meikul/obsidian-thumbnails/master/demo_images/block_demo.gif"},
+  {name:"Claudian",id:"realclaudian",ver:"2.0.34",author:"Yishen Tu",repo:"yishentu/claudian",desc:"把 coding agent 嵌入 vault 當協作者，vault 即工作目錄。",img:"https://raw.githubusercontent.com/yishentu/claudian/HEAD/assets/Preview.png"},
+];
+
+function esc(s){return (s||'').replace(/"/g,'&quot;');}
+
+function card(p, isMine){
+  const tags = [];
+  if(isMine) tags.push('<span class="tag mine">自製</span>');
+  if(p.off) tags.push('<span class="tag off">未啟用</span>');
+  if(p.canvas) tags.push('<span class="tag canvas">Canvas</span>');
+  tags.push(`<span class="tag">${p.id}</span>`);
+
+  let thumb = '';
+  if(!isMine){
+    if(p.img){
+      thumb = `<div class="thumb" data-img="${esc(p.img)}" data-cap="${esc(p.name)} — ${esc(p.desc)}">
+        <img loading="lazy" src="${esc(p.img)}" alt="${esc(p.name)} demo"
+             onerror="this.parentNode.innerHTML='<div class=\\'noimg\\'>此外掛 README 無 demo 圖</div>';this.parentNode.style.cursor='default'">
+        <span class="zoom">🔍 點擊放大</span>
+      </div>`;
+    } else {
+      thumb = `<div class="thumb" style="cursor:default"><div class="noimg">此外掛 README 無 demo 圖</div></div>`;
+    }
+  }
+  const author = p.author
+    ? `<div class="author">by ${p.repo?`<a href="https://github.com/${p.repo}" target="_blank" rel="noopener">${p.author}</a>`:p.author}</div>`
+    : '';
+  return `<div class="card ${isMine?'mine':''}">
+    <h3>${p.name} <span class="ver">v${p.ver}</span></h3>
+    ${thumb}
+    <div class="desc">${p.desc}</div>
+    <div class="meta">${tags.join('')}</div>
+    ${author}
+  </div>`;
+}
+
+document.getElementById('mine').innerHTML = mine.map(p=>card(p,true)).join('');
+document.getElementById('community').innerHTML = community.map(p=>card(p,false)).join('');
+
+// lightbox
+const lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg'), lbCap=document.getElementById('lbCap');
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.thumb[data-img]');
+  if(t){ lbImg.src=t.dataset.img; lbCap.textContent=t.dataset.cap; lb.classList.add('open'); return; }
+  if(e.target.closest('.lb') || e.target.classList.contains('close')){ lb.classList.remove('open'); lbImg.src=''; }
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ lb.classList.remove('open'); lbImg.src=''; }});
+</script>
+</body>
+</html>
